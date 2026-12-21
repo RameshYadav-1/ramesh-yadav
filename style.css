@@ -2142,3 +2142,113 @@ button {
   }
 
 }
+
+
+/* ============================================================
+   23. INITIATIVES — IMAGE-LED PROJECT GALLERY
+   ============================================================ */
+
+.initiatives-section {
+  overflow: hidden;
+}
+
+.initiative-project {
+  max-width: 1000px;
+}
+
+.initiative-project-heading {
+  margin-bottom: 20px;
+}
+
+.initiative-category {
+  display: inline-block;
+  margin-bottom: 7px;
+  color: var(--primary-light);
+  font-size: 0.7rem;
+  font-weight: 850;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.initiative-project-heading h3 {
+  margin: 0;
+  color: var(--primary-dark);
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  line-height: 1.3;
+}
+
+.initiative-image-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.initiative-image-card {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow-small);
+}
+
+.initiative-image-card a {
+  display: block;
+  overflow: hidden;
+  background: #e8eef2;
+}
+
+.initiative-image-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 48%;
+  transition: transform 0.45s ease;
+}
+
+.initiative-image-card:hover img {
+  transform: scale(1.035);
+}
+
+.initiative-image-card figcaption {
+  padding: 13px 17px;
+  color: var(--primary-dark);
+  background: var(--white);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 760px) {
+  .initiative-image-grid {
+    gap: 13px;
+  }
+
+  .initiative-image-card {
+    border-radius: 12px;
+  }
+
+  .initiative-image-card img {
+    aspect-ratio: 3 / 4;
+  }
+
+  .initiative-image-card figcaption {
+    padding: 11px 12px;
+    font-size: 0.74rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .initiative-image-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .initiative-image-card img {
+    aspect-ratio: 4 / 5;
+  }
+}
