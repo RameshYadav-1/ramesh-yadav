@@ -2476,3 +2476,42 @@ button {
     height: 240px;
   }
 }
+
+
+/* ACADEMIC INTERACTIONS — full-width photographs */
+.academic-gallery .academic-card {
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+  width: 100%;
+  min-width: 0;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.academic-gallery .academic-card > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 430px;
+  overflow: hidden;
+  background: #eef2f6;
+}
+.academic-gallery .academic-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transition: transform 0.35s ease;
+}
+.academic-gallery .academic-card:hover img { transform: scale(1.015); }
+.academic-gallery .academic-caption { padding: 22px 26px 26px; }
+@media (max-width: 768px) {
+  .academic-gallery .academic-card > a { height: 360px; }
+  .academic-gallery .academic-caption { padding: 18px 20px 22px; }
+}
+@media (max-width: 480px) {
+  .academic-gallery .academic-card > a { height: 300px; }
+}
