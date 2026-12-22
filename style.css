@@ -2254,20 +2254,18 @@ button {
 }
 
 
+
 /* ============================================================
-   CLASSROOM BOARD PROJECT GALLERY
+   24. INITIATIVES — CLASSROOM, WAITING LOUNGE & DIGITAL PORTAL
    ============================================================ */
 
-.classroom-project {
-  margin-top: 58px;
-  padding-top: 42px;
-  border-top: 1px solid var(--border);
+.initiative-project + .initiative-project {
+  margin-top: 64px;
 }
 
 .classroom-gallery {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
+  gap: 24px;
 }
 
 .classroom-gallery-group {
@@ -2277,29 +2275,25 @@ button {
 .classroom-gallery-group h4 {
   margin: 0 0 12px;
   color: var(--primary-dark);
-  font-size: 0.78rem;
+  font-size: 0.86rem;
   font-weight: 850;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .classroom-photo-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
 }
 
 .classroom-photo-grid a {
   display: block;
-  min-width: 0;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 13px;
   background: #e8eef2;
-}
-
-.classroom-photo-grid a:first-child {
-  grid-column: 1 / -1;
+  box-shadow: var(--shadow-small);
 }
 
 .classroom-photo-grid img {
@@ -2307,31 +2301,73 @@ button {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  object-position: center;
   transition: transform 0.4s ease;
-}
-
-.classroom-photo-grid a:first-child img {
-  aspect-ratio: 16 / 9;
 }
 
 .classroom-photo-grid a:hover img {
   transform: scale(1.035);
 }
 
+.portal-preview {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow-small);
+  text-decoration: none;
+}
+
+.portal-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.portal-open-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 18px;
+  color: var(--white);
+  background: var(--primary);
+  font-size: 0.86rem;
+  font-weight: 750;
+  transition: background var(--transition);
+}
+
+.portal-preview:hover .portal-open-label {
+  background: var(--primary-light);
+}
+
 @media (max-width: 760px) {
-  .classroom-gallery {
-    grid-template-columns: 1fr;
-    gap: 24px;
+  .initiative-project + .initiative-project {
+    margin-top: 48px;
+  }
+
+  .classroom-photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 }
 
 @media (max-width: 480px) {
-  .classroom-project {
-    margin-top: 42px;
-    padding-top: 30px;
-  }
   .classroom-photo-grid {
-    gap: 8px;
+    grid-template-columns: 1fr;
   }
+
+  .classroom-photo-grid img {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+
+.initiative-description {
+  max-width: 820px;
+  margin: 10px 0 18px;
+  color: var(--text-light);
+  font-size: 0.91rem;
+  line-height: 1.7;
 }
