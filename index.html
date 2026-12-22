@@ -22,6 +22,14 @@
 </head>
 
 <body>
+  <nav class="film-rail" aria-label="Portfolio chapters">
+    <span class="film-rail-label">THE STORY</span>
+    <a href="#home" data-chapter="home" aria-label="Opening" class="active"><i>01</i><span>Opening</span></a>
+    <a href="#initiatives" data-chapter="initiatives" aria-label="Innovation"><i>02</i><span>Innovation</span></a>
+    <a href="#major-events" data-chapter="major-events" aria-label="Leadership"><i>03</i><span>Leadership</span></a>
+    <a href="#research" data-chapter="research" aria-label="Research"><i>04</i><span>Research</span></a>
+    <a href="#contact" data-chapter="contact" aria-label="Connect"><i>05</i><span>Connect</span></a>
+  </nav>
   <div class="reading-progress" aria-hidden="true"><span></span></div>
 
   <!-- =========================================================
@@ -72,7 +80,7 @@
          HERO
          ========================================================= -->
 
-    <section class="hero" id="home">
+    <section class="hero film-scene" id="home">
 
       <div class="hero-orb hero-orb-one"></div>
       <div class="hero-orb hero-orb-two"></div>
@@ -735,7 +743,7 @@
          INITIATIVES — IMAGE-LED PROJECT GALLERY
          ========================================================= -->
 
-    <section class="section section-soft initiatives-section" id="initiatives">
+    <section class="section section-soft initiatives-section film-scene" id="initiatives">
       <div class="container">
         <div class="section-heading">
           <span class="section-kicker">Selected Work</span>
@@ -1076,7 +1084,7 @@
     <!-- =========================================================
          MAJOR EVENTS & INSTITUTIONAL INITIATIVES
          ========================================================= -->
-    <section class="section section-soft major-events-section" id="major-events">
+    <section class="section section-soft major-events-section film-scene" id="major-events">
       <div class="container">
         <div class="section-heading">
           <span class="section-kicker">Leadership &amp; Event Management</span>
@@ -1183,7 +1191,7 @@
       </div>
     </section>
 
-<section class="section section-soft" id="research">
+<section class="section section-soft film-scene" id="research">
 
       <div class="container">
 
@@ -1442,7 +1450,7 @@
          CONTACT
          ========================================================= -->
 
-    <section class="section section-contact" id="contact">
+    <section class="section section-contact film-scene" id="contact">
 
       <div class="container">
 
@@ -1711,6 +1719,43 @@
         img.addEventListener('click', open);
         img.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); } });
       });
+    })();
+  </script>
+
+
+  <script>
+    // Cinematic scroll choreography: chapter tracking, gentle image depth and scene focus.
+    (function () {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const rail = document.querySelector('.film-rail');
+      const links = rail ? [...rail.querySelectorAll('a[data-chapter]')] : [];
+      const scenes = [...document.querySelectorAll('.film-scene[id]')];
+      if (rail && !reduce) {
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              links.forEach(a => a.classList.toggle('active', a.dataset.chapter === entry.target.id));
+              entry.target.classList.add('scene-in');
+            }
+          });
+        }, { rootMargin: '-35% 0px -45% 0px', threshold: 0 });
+        scenes.forEach(scene => io.observe(scene));
+      } else if (rail) { rail.hidden = true; }
+      if (!reduce) {
+        let ticking = false;
+        const depth = () => {
+          const vh = window.innerHeight || 1;
+          document.querySelectorAll('.initiative-project, .major-event-card, .conference-entry').forEach(card => {
+            const r = card.getBoundingClientRect();
+            const center = r.top + r.height / 2;
+            const delta = Math.max(-1, Math.min(1, (vh / 2 - center) / vh));
+            card.style.setProperty('--scene-depth', (Math.abs(delta) * 10).toFixed(2) + 'px');
+          });
+          ticking = false;
+        };
+        window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(depth); ticking = true; } }, {passive:true});
+        depth();
+      }
     })();
   </script>
 
