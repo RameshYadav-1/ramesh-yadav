@@ -2550,3 +2550,66 @@ button {
   .academic-gallery .academic-card > a { height: 320px; padding: 10px; }
   .academic-gallery .academic-caption { padding: 18px 20px 22px; }
 }
+
+
+/* Additional engagement categories within professional profile */
+.engagement-group {
+  max-width: 930px;
+  margin-top: 42px;
+}
+
+.engagement-heading {
+  margin: 0 0 16px;
+  color: var(--primary-dark);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+
+/* Teaching Laboratory Experience – V11 */
+.teaching-labs-intro {
+  max-width: 900px;
+  color: var(--text-muted, #5f6b78);
+  line-height: 1.8;
+  margin: 0 0 30px;
+}
+.teaching-labs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.teaching-lab-card {
+  background: #fff;
+  border: 1px solid var(--border, #e3e8ed);
+  border-radius: 14px;
+  padding: 23px 22px;
+  min-height: 142px;
+  box-sizing: border-box;
+}
+.teaching-lab-code {
+  display: inline-block;
+  color: var(--accent, #c69a43);
+  font-size: .76rem;
+  font-weight: 850;
+  letter-spacing: .09em;
+  margin-bottom: 13px;
+}
+.teaching-lab-card h3 {
+  color: var(--primary-dark, #102e4b);
+  font-size: 1.04rem;
+  line-height: 1.4;
+  margin: 0 0 8px;
+}
+.teaching-lab-card p {
+  color: var(--text-muted, #66717d);
+  font-size: .9rem;
+  line-height: 1.55;
+  margin: 0;
+}
+@media (max-width: 900px) {
+  .teaching-labs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .teaching-labs-grid { grid-template-columns: 1fr; }
+  .teaching-lab-card { min-height: 0; }
+}
