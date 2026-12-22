@@ -22,6 +22,7 @@
 </head>
 
 <body>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
 
   <!-- =========================================================
        NAVIGATION
@@ -122,10 +123,17 @@
           </h2>
 
           <p class="hero-description">
-            Technical and laboratory operations, scientific equipment,
-            infrastructure and research support in the Department of Physics,
-            IIT Hyderabad.
+            I turn practical challenges into safer laboratories, better infrastructure,
+            useful digital solutions and well-executed institutional initiatives —
+            combining technical expertise with design, coordination and research.
           </p>
+          <p class="hero-positioning">From technical expertise to practical innovation.</p>
+
+          <div class="hero-proof-points" aria-label="Selected experience highlights">
+            <div><strong data-count="7">7</strong><span>Teaching laboratories</span></div>
+            <div><strong data-count="3200" data-suffix="+">3,200+</strong><span>Half Marathon registrations</span></div>
+            <div><strong>R&amp;D</strong><span>Research &amp; scientific computing</span></div>
+          </div>
 
           <div class="hero-buttons">
 
@@ -150,6 +158,7 @@
         </div>
 
       </div>
+      <a class="hero-scroll-cue" href="#about" aria-label="Scroll to explore"><span></span> Scroll to explore</a>
 
     </section>
 
@@ -204,6 +213,13 @@
    <!-- =========================================================
      ABOUT
      ========================================================= -->
+
+<section class="portfolio-intro" aria-label="Portfolio focus">
+  <div class="container portfolio-intro-inner">
+    <span class="section-kicker">A practical innovation mindset</span>
+    <p>Identify the problem. Design the solution. Bring people together. <strong>Deliver something useful.</strong></p>
+  </div>
+</section>
 
 <section class="section" id="about">
 
@@ -1025,8 +1041,8 @@
 
         <div class="academic-gallery">
           <article class="academic-card">
-            <a href="assets/donna-strickland.jpg" target="_blank" rel="noopener">
-              <img src="assets/donna-strickland.jpg"
+            <a href="assets/academic/donna-strickland.jpg" target="_blank" rel="noopener">
+              <img src="assets/academic/donna-strickland.jpg"
                    alt="Photograph with Prof. Donna Strickland"
                    loading="lazy">
             </a>
@@ -1039,8 +1055,8 @@
           </article>
 
           <article class="academic-card">
-            <a href="assets/ajoy-ghatak.jpg" target="_blank" rel="noopener">
-              <img src="assets/ajoy-ghatak.jpg"
+            <a href="assets/academic/ajoy-ghatak.jpg" target="_blank" rel="noopener">
+              <img src="assets/academic/ajoy-ghatak.jpg"
                    alt="Photograph with Prof. Ajoy Ghatak"
                    loading="lazy">
             </a>
@@ -1629,6 +1645,73 @@
 
       });
 
+  </script>
+
+
+  <script>
+    (function () {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const progress = document.querySelector('.reading-progress span');
+      const updateProgress = () => {
+        if (!progress) return;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+      };
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      const revealTargets = document.querySelectorAll(
+        '.section-heading, .initiative-project, .initiative-card, .major-event-card, .conference-entry, .conference-support-card, .teaching-lab-card, .quick-card, .academic-interaction-card, .about-card, .expertise-card, .responsibility-card'
+      );
+      revealTargets.forEach((el) => el.classList.add('reveal-on-scroll'));
+      if (!reduceMotion && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+        revealTargets.forEach((el) => observer.observe(el));
+      } else {
+        revealTargets.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      const counters = document.querySelectorAll('[data-count]');
+      const animateCounter = (el) => {
+        if (el.dataset.counted) return;
+        el.dataset.counted = 'true';
+        const target = Number(el.dataset.count || 0);
+        const suffix = el.dataset.suffix || '';
+        if (reduceMotion) { el.textContent = target.toLocaleString() + suffix; return; }
+        const start = performance.now();
+        const duration = 1400;
+        const tick = (now) => {
+          const t = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = Math.round(target * eased).toLocaleString() + suffix;
+          if (t < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      };
+      if ('IntersectionObserver' in window && !reduceMotion) {
+        const counterObserver = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => { if (entry.isIntersecting) { animateCounter(entry.target); obs.unobserve(entry.target); } });
+        }, { threshold: 0.7 });
+        counters.forEach((counter) => counterObserver.observe(counter));
+      } else counters.forEach(animateCounter);
+
+      // Add keyboard-friendly image enlargement for project and conference galleries.
+      document.querySelectorAll('.initiative-image-card img, .classroom-photo-grid img, .conference-gallery img').forEach((img) => {
+        img.tabIndex = 0;
+        img.setAttribute('role', 'button');
+        img.setAttribute('aria-label', 'Open larger image: ' + (img.alt || 'project photograph'));
+        const open = () => window.open(img.currentSrc || img.src, '_blank', 'noopener');
+        img.addEventListener('click', open);
+        img.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); } });
+      });
+    })();
   </script>
 
 </body>
