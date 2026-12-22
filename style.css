@@ -2635,3 +2635,102 @@ button {
   color: var(--text-light);
   font-size: 0.78rem;
 }
+
+
+/* Conferences and research presentations */
+.conference-entry {
+  display: grid;
+  grid-template-columns: minmax(250px, .85fr) minmax(0, 1.5fr);
+  gap: 28px;
+  align-items: start;
+  margin-top: 30px;
+  padding: 26px;
+  background: #fff;
+  border: 1px solid var(--border, #e3e8ed);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(15, 40, 65, .05);
+}
+.conference-event {
+  color: var(--accent, #075985);
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+.conference-copy h3 { margin: 10px 0 12px; color: var(--heading, #102d4a); }
+.conference-copy p { color: var(--text-muted, #66717d); line-height: 1.65; }
+.conference-copy .conference-poster-title { color: var(--heading, #243b53); font-weight: 650; }
+.conference-role { display: inline-block; margin-top: 8px; color: var(--accent, #075985); font-size: .85rem; font-weight: 700; }
+.conference-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.conference-gallery figure { margin: 0; min-width: 0; }
+.conference-gallery figure:first-child { grid-column: 1 / -1; }
+.conference-gallery a { display: block; overflow: hidden; border-radius: 10px; background: #f3f6f8; }
+.conference-gallery img { display: block; width: 100%; height: 230px; object-fit: cover; }
+.conference-gallery figure:first-child img { height: 330px; object-fit: contain; background: #f3f6f8; }
+.conference-gallery figcaption { margin-top: 7px; color: var(--text-muted, #66717d); font-size: .78rem; }
+@media (max-width: 760px) {
+  .conference-entry { grid-template-columns: 1fr; padding: 18px; }
+  .conference-gallery img { height: 190px; }
+  .conference-gallery figure:first-child img { height: 260px; }
+}
+@media (max-width: 480px) {
+  .conference-gallery { grid-template-columns: 1fr; }
+  .conference-gallery figure:first-child { grid-column: auto; }
+}
+
+
+/* Major Events & Institutional Initiatives — V20 */
+.major-event-card {
+  margin-top: 30px;
+  padding: 32px;
+  background: #fff;
+  border: 1px solid var(--border, #e3e8ed);
+  border-radius: 18px;
+  box-shadow: 0 8px 26px rgba(15, 40, 65, .055);
+}
+.major-event-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--border, #e3e8ed);
+}
+.major-event-label {
+  color: var(--accent, #075985);
+  font-size: .75rem;
+  font-weight: 850;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.major-event-header h3 {
+  margin: 10px 0 7px;
+  color: var(--primary-dark, #102e4b);
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+}
+.major-event-subtitle { margin: 0; color: var(--text-muted, #66717d); line-height: 1.6; }
+.major-event-stat {
+  flex: 0 0 170px;
+  padding: 16px 18px;
+  border-radius: 13px;
+  background: #f2f7fb;
+  text-align: center;
+}
+.major-event-stat strong { display: block; color: var(--primary-dark, #102e4b); font-size: 2rem; line-height: 1.15; }
+.major-event-stat span { display: block; margin-top: 5px; color: var(--text-muted, #66717d); font-size: .78rem; }
+.major-event-summary { max-width: 980px; margin: 22px 0 26px; color: var(--text, #455463); line-height: 1.8; }
+.major-event-responsibilities { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.major-event-responsibilities > div { padding: 18px; border: 1px solid var(--border, #e3e8ed); border-radius: 12px; background: #fff; }
+.major-event-responsibilities h4 { margin: 0 0 8px; color: var(--primary-dark, #102e4b); font-size: .98rem; }
+.major-event-responsibilities p { margin: 0; color: var(--text-muted, #66717d); font-size: .88rem; line-height: 1.65; }
+.major-event-note { margin: 22px 0 0; padding: 15px 18px; border-left: 3px solid var(--accent, #c69a43); background: #f7f9fb; color: var(--text-muted, #66717d); font-size: .9rem; line-height: 1.65; }
+@media (max-width: 850px) { .major-event-responsibilities { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .major-event-card { padding: 20px; }
+  .major-event-header { flex-direction: column; }
+  .major-event-stat { flex: none; width: 100%; box-sizing: border-box; }
+  .major-event-responsibilities { grid-template-columns: 1fr; }
+}
