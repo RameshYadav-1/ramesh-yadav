@@ -2745,3 +2745,15 @@ button {
 .conference-support-card h3 { margin: 10px 0 12px; color: var(--heading, #102d4a); }
 .conference-support-card p { color: var(--text-muted, #66717d); line-height: 1.7; }
 @media (max-width: 700px) { .conference-support-grid { grid-template-columns: 1fr; } .conference-support-block { margin-top: 44px; } .conference-support-card { padding: 20px; } }
+
+
+/* PH418 project acknowledgement */
+.initiative-credit {
+  margin: 0.85rem 0 0;
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--accent, #c6a15b);
+  background: rgba(128, 128, 128, 0.08);
+  border-radius: 0 8px 8px 0;
+  line-height: 1.65;
+  font-size: 0.94rem;
+}
