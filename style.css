@@ -2734,3 +2734,14 @@ button {
   .major-event-stat { flex: none; width: 100%; box-sizing: border-box; }
   .major-event-responsibilities { grid-template-columns: 1fr; }
 }
+
+
+/* Conference organisation and coordination support */
+.conference-support-block { margin-top: 64px; }
+.conference-support-heading { margin-bottom: 28px; }
+.conference-support-heading .section-description { max-width: 720px; margin: 12px auto 0; color: var(--text-muted, #66717d); line-height: 1.65; }
+.conference-support-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.conference-support-card { min-width: 0; padding: 26px; border: 1px solid rgba(100, 116, 139, .2); border-radius: 16px; background: var(--surface, #fff); box-shadow: 0 8px 24px rgba(15, 23, 42, .045); }
+.conference-support-card h3 { margin: 10px 0 12px; color: var(--heading, #102d4a); }
+.conference-support-card p { color: var(--text-muted, #66717d); line-height: 1.7; }
+@media (max-width: 700px) { .conference-support-grid { grid-template-columns: 1fr; } .conference-support-block { margin-top: 44px; } .conference-support-card { padding: 20px; } }
