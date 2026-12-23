@@ -150,7 +150,7 @@
           <div class="hero-buttons">
 
             <a
-              href="mailto:ramesh.k@phy.iith.ac.in"
+              href="#contact"
               class="button button-primary"
             >
               <i class="uil uil-envelope"></i>
@@ -1500,8 +1500,8 @@
 
         <div class="academic-gallery">
           <article class="academic-card">
-            <a href="assets/donna-strickland.jpg" target="_blank" rel="noopener">
-              <img src="assets/donna-strickland.jpg"
+            <a href="assets/academic/donna-strickland.jpg" target="_blank" rel="noopener">
+              <img src="assets/academic/donna-strickland.jpg"
                    alt="Photograph with Prof. Donna Strickland"
                    loading="lazy">
             </a>
@@ -1514,8 +1514,8 @@
           </article>
 
           <article class="academic-card">
-            <a href="assets/ajoy-ghatak.jpg" target="_blank" rel="noopener">
-              <img src="assets/ajoy-ghatak.jpg"
+            <a href="assets/academic/ajoy-ghatak.jpg" target="_blank" rel="noopener">
+              <img src="assets/academic/ajoy-ghatak.jpg"
                    alt="Photograph with Prof. Ajoy Ghatak"
                    loading="lazy">
             </a>
@@ -2236,8 +2236,22 @@
           } else if (commandInfo[command]) {
             const response = document.createElement('p');
             response.className = 'terminal-response';
-            response.textContent = commandInfo[command];
-            terminalOutput.appendChild(response);
+            if (command === 'contact') {
+              response.textContent = 'You can contact me by email:';
+              terminalOutput.appendChild(response);
+              const emailLink = document.createElement('a');
+              emailLink.className = 'terminal-project-link terminal-email-link';
+              emailLink.href = 'mailto:ramesh.k@phy.iith.ac.in';
+              emailLink.textContent = 'ramesh.k@phy.iith.ac.in  ↗';
+              terminalOutput.appendChild(emailLink);
+              const note = document.createElement('p');
+              note.className = 'terminal-response';
+              note.textContent = 'Select the email address to compose a message, or visit the Contact section for my institutional details.';
+              terminalOutput.appendChild(note);
+            } else {
+              response.textContent = commandInfo[command];
+              terminalOutput.appendChild(response);
+            }
             if (destinations[command]) {
               const target = document.getElementById(destinations[command]);
               if (target) target.classList.add('terminal-target-highlight');

@@ -4723,3 +4723,32 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; }
     justify-self: center;
   }
 }
+
+
+/* V56 — reliable in-page Contact Me action and visible terminal email */
+.terminal-email-link {
+  display: inline-flex;
+  align-items: center;
+  margin: 5px 0 8px;
+  padding: 9px 13px;
+  border: 1px solid rgba(196,160,91,.55);
+  border-radius: 7px;
+  color: #e7c77f;
+  background: rgba(196,160,91,.08);
+  font-weight: 700;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.terminal-email-link:hover,
+.terminal-email-link:focus-visible {
+  color: #fff;
+  background: rgba(196,160,91,.18);
+  outline: 2px solid rgba(196,160,91,.45);
+  outline-offset: 2px;
+}
+html {
+  scroll-behavior: smooth;
+}
+#contact {
+  scroll-margin-top: 100px;
+}
