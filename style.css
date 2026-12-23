@@ -3333,100 +3333,171 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; }
 
 
 /* ============================================================
-   V37 — architectural / cinematic editorial refinement
-   Slanted chapter accents, asymmetric responsibility cards,
-   and responsive editorial transitions. Original photographs
-   and their source files are preserved without alteration.
+   V38 — VISIBLE ARCHITECTURAL / CINEMATIC REDESIGN
+   Real diagonal section silhouettes, strong transition bands,
+   offset editorial project panels, and a responsibility grid.
+   Source photographs remain untouched and fully visible.
    ============================================================ */
 
+/* A visible diagonal silhouette replaces the faint corner decoration. */
 .slanted-chapter {
   position: relative;
   isolation: isolate;
+  overflow: clip;
 }
-.slanted-chapter::before {
+.slanted-chapter.section-soft {
+  background: transparent !important;
+}
+.slanted-chapter.section-soft::before {
   content: "";
   position: absolute;
   z-index: -1;
-  top: 0;
-  right: 0;
-  width: min(34vw, 430px);
-  height: 112px;
-  background: linear-gradient(115deg,
-    rgba(217,164,65,0) 0%,
-    rgba(217,164,65,.055) 52%,
-    rgba(0,51,102,.035) 100%);
-  clip-path: polygon(26% 0,100% 0,100% 100%,0 100%);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, #f6f9fc 0%, #f1f5f9 58%, #f8f6f1 100%);
+  clip-path: polygon(0 3.5%, 100% 0, 100% 96.5%, 0 100%);
   pointer-events: none;
 }
-.slanted-chapter::after {
+.slanted-chapter.section-soft::after {
   content: "";
   position: absolute;
   z-index: -1;
   left: 0;
   bottom: 0;
-  width: min(25vw, 310px);
-  height: 58px;
-  background: linear-gradient(110deg,
-    rgba(0,51,102,.035),
-    rgba(217,164,65,.045));
-  clip-path: polygon(0 0,100% 0,72% 100%,0 100%);
+  width: 100%;
+  height: 24px;
+  background: linear-gradient(90deg, #003366 0%, #075d91 58%, #d9a441 100%);
+  clip-path: polygon(0 72%, 100% 0, 100% 100%, 0 100%);
+  opacity: .82;
+  pointer-events: none;
+}
+.slanted-chapter:not(.section-soft)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 16px;
+  background: linear-gradient(90deg, rgba(0,51,102,.13), rgba(217,164,65,.34), rgba(0,51,102,.08));
+  clip-path: polygon(0 0, 100% 0, 100% 24%, 0 100%);
+  pointer-events: none;
+}
+.slanted-chapter:not(.section-soft)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 15px;
+  background: linear-gradient(90deg, rgba(0,51,102,.12), rgba(217,164,65,.3));
+  clip-path: polygon(0 0, 100% 68%, 100% 100%, 0 100%);
   pointer-events: none;
 }
 
-/* Angled editorial accents on the responsibility grid. */
-#responsibilities .responsibility-list > .responsibility {
+/* Editorial rhythm: offset each project panel, without cutting photographs. */
+#initiatives .initiative-project {
   position: relative;
-  border-radius: 5px 18px 5px 18px;
-  border-left: 3px solid rgba(217,164,65,.78);
-  transition: transform .32s ease, box-shadow .32s ease;
+  width: calc(100% - clamp(0px, 3.5vw, 48px));
+  margin-left: clamp(0px, 3.5vw, 48px);
+  border-radius: 3px 28px 3px 28px;
+  border: 1px solid rgba(0,51,102,.13);
+  box-shadow: 0 24px 64px rgba(0,38,77,.10);
 }
-#responsibilities .responsibility-list > .responsibility:nth-child(odd) {
-  transform: translateY(5px);
+#initiatives .initiative-project:nth-of-type(even) {
+  width: calc(100% - clamp(0px, 3.5vw, 48px));
+  margin-left: 0;
+  margin-right: clamp(0px, 3.5vw, 48px);
+  border-radius: 28px 3px 28px 3px;
 }
-#responsibilities .responsibility-list > .responsibility:nth-child(even) {
-  transform: translateY(-5px);
+#initiatives .initiative-project-heading {
+  padding-left: 18px;
+  border-left: 3px solid var(--accent);
 }
-#responsibilities .responsibility-list > .responsibility:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 18px 36px rgba(16,43,67,.11);
+#initiatives .initiative-project:nth-of-type(even) .initiative-project-heading {
+  border-left: 0;
+  border-right: 3px solid var(--accent);
+  padding-left: 0;
+  padding-right: 18px;
+}
+#initiatives .initiative-image-card {
+  border-radius: 3px 16px 3px 16px;
+  box-shadow: 0 16px 34px rgba(0,38,77,.12);
+}
+#initiatives .initiative-image-card img {
+  object-fit: contain;
+  background: #edf1f4;
+}
+
+/* Departmental responsibilities become a clear two-column editorial grid. */
+#responsibilities > .container > .responsibility-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 22px;
+  max-width: none;
+  border-top: 0;
+}
+#responsibilities > .container > .responsibility-list > .responsibility {
+  min-width: 0;
+  padding: 24px 22px;
+  border: 1px solid #e1e8ee;
+  border-left: 4px solid var(--accent);
+  border-radius: 3px 18px 3px 18px;
+  background: linear-gradient(135deg, #fff 0%, #fbfcfd 72%, #f8f5ed 100%);
+  box-shadow: 0 12px 30px rgba(0,38,77,.055);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+#responsibilities > .container > .responsibility-list > .responsibility:nth-child(even) {
+  transform: translateY(12px);
+}
+#responsibilities > .container > .responsibility-list > .responsibility:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 38px rgba(0,38,77,.11);
 }
 #responsibilities .responsibility-website {
-  background: linear-gradient(125deg,#fff 0%,#f7f9fc 65%,#fff8e9 100%);
-  border-left-color: var(--accent);
+  background: linear-gradient(125deg, #fff 0%, #f4f8fc 68%, #fff5df 100%);
+  border-left-color: var(--primary-light);
 }
 
-/* More editorial section-heading treatment without changing text flow. */
-.slanted-chapter .section-heading {
-  position: relative;
-}
+/* Heading marker becomes a deliberate diagonal motif. */
 .slanted-chapter .heading-line {
-  display: block;
-  width: 76px;
-  height: 3px;
-  transform: skewX(-32deg);
+  width: 82px;
+  height: 4px;
+  border-radius: 0;
+  transform: skewX(-34deg);
   transform-origin: left center;
-  background: var(--accent);
 }
 
-/* Keep all diagonal elements subtle and readable on smaller screens. */
 @media (max-width: 760px) {
-  .slanted-chapter::before {
-    width: 42vw;
-    height: 76px;
-    opacity: .7;
+  .slanted-chapter.section-soft::before {
+    clip-path: polygon(0 1.5%, 100% 0, 100% 98.5%, 0 100%);
   }
-  .slanted-chapter::after {
-    width: 34vw;
-    height: 38px;
-    opacity: .65;
+  .slanted-chapter.section-soft::after { height: 12px; }
+  #initiatives .initiative-project,
+  #initiatives .initiative-project:nth-of-type(even) {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    border-radius: 4px 18px 4px 18px;
   }
-  #responsibilities .responsibility-list > .responsibility:nth-child(odd),
-  #responsibilities .responsibility-list > .responsibility:nth-child(even) {
+  #initiatives .initiative-project:nth-of-type(even) .initiative-project-heading {
+    border-right: 0;
+    border-left: 3px solid var(--accent);
+    padding-right: 0;
+    padding-left: 14px;
+  }
+  #responsibilities > .container > .responsibility-list {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  #responsibilities > .container > .responsibility-list > .responsibility,
+  #responsibilities > .container > .responsibility-list > .responsibility:nth-child(even) {
     transform: none;
+    padding: 20px 17px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  #responsibilities .responsibility-list > .responsibility {
-    transition: none;
-  }
+  #responsibilities > .container > .responsibility-list > .responsibility { transition: none; }
 }
