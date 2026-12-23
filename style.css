@@ -3330,3 +3330,103 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; }
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ============================================================
+   V37 — architectural / cinematic editorial refinement
+   Slanted chapter accents, asymmetric responsibility cards,
+   and responsive editorial transitions. Original photographs
+   and their source files are preserved without alteration.
+   ============================================================ */
+
+.slanted-chapter {
+  position: relative;
+  isolation: isolate;
+}
+.slanted-chapter::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  width: min(34vw, 430px);
+  height: 112px;
+  background: linear-gradient(115deg,
+    rgba(217,164,65,0) 0%,
+    rgba(217,164,65,.055) 52%,
+    rgba(0,51,102,.035) 100%);
+  clip-path: polygon(26% 0,100% 0,100% 100%,0 100%);
+  pointer-events: none;
+}
+.slanted-chapter::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  bottom: 0;
+  width: min(25vw, 310px);
+  height: 58px;
+  background: linear-gradient(110deg,
+    rgba(0,51,102,.035),
+    rgba(217,164,65,.045));
+  clip-path: polygon(0 0,100% 0,72% 100%,0 100%);
+  pointer-events: none;
+}
+
+/* Angled editorial accents on the responsibility grid. */
+#responsibilities .responsibility-list > .responsibility {
+  position: relative;
+  border-radius: 5px 18px 5px 18px;
+  border-left: 3px solid rgba(217,164,65,.78);
+  transition: transform .32s ease, box-shadow .32s ease;
+}
+#responsibilities .responsibility-list > .responsibility:nth-child(odd) {
+  transform: translateY(5px);
+}
+#responsibilities .responsibility-list > .responsibility:nth-child(even) {
+  transform: translateY(-5px);
+}
+#responsibilities .responsibility-list > .responsibility:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 36px rgba(16,43,67,.11);
+}
+#responsibilities .responsibility-website {
+  background: linear-gradient(125deg,#fff 0%,#f7f9fc 65%,#fff8e9 100%);
+  border-left-color: var(--accent);
+}
+
+/* More editorial section-heading treatment without changing text flow. */
+.slanted-chapter .section-heading {
+  position: relative;
+}
+.slanted-chapter .heading-line {
+  display: block;
+  width: 76px;
+  height: 3px;
+  transform: skewX(-32deg);
+  transform-origin: left center;
+  background: var(--accent);
+}
+
+/* Keep all diagonal elements subtle and readable on smaller screens. */
+@media (max-width: 760px) {
+  .slanted-chapter::before {
+    width: 42vw;
+    height: 76px;
+    opacity: .7;
+  }
+  .slanted-chapter::after {
+    width: 34vw;
+    height: 38px;
+    opacity: .65;
+  }
+  #responsibilities .responsibility-list > .responsibility:nth-child(odd),
+  #responsibilities .responsibility-list > .responsibility:nth-child(even) {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #responsibilities .responsibility-list > .responsibility {
+    transition: none;
+  }
+}
