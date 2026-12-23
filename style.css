@@ -3749,3 +3749,126 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; }
     height: 210px;
   }
 }
+
+
+/* ============================================================
+   V42 — image-led project gallery refinement
+   Remove unused frame space while preserving complete photos.
+   ============================================================ */
+
+/* Project comparison cards follow each source photograph's natural
+   aspect ratio. No forced height, crop, stretch or grey letterboxing. */
+#initiatives .initiative-image-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(14px, 1.8vw, 24px);
+}
+#initiatives .initiative-image-card,
+#initiatives .initiative-image-card:nth-child(odd),
+#initiatives .initiative-image-card:nth-child(even) {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  box-shadow: none;
+  clip-path: none !important;
+}
+#initiatives .initiative-image-card a {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  background: transparent;
+  line-height: 0;
+}
+#initiatives .initiative-image-card img {
+  display: block;
+  width: 100%;
+  height: auto !important;
+  max-height: none;
+  object-fit: contain !important;
+  object-position: center;
+  transform: none !important;
+  border-radius: 10px;
+}
+#initiatives .initiative-image-card figcaption {
+  padding: 9px 2px 0;
+  margin: 0;
+  line-height: 1.4;
+  text-align: left;
+}
+
+/* Classroom before/after: remove the grey empty side areas and let each
+   thumbnail use the full available card width without cropping. */
+#initiatives .classroom-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(10px, 1.25vw, 16px);
+}
+#initiatives .classroom-photo-grid a,
+#initiatives .classroom-photo-grid a:nth-child(2),
+#initiatives .classroom-photo-grid a:nth-child(3) {
+  display: block;
+  width: 100%;
+  height: auto !important;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  aspect-ratio: auto !important;
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  box-shadow: 0 7px 18px rgba(17,39,61,.08);
+  clip-path: none !important;
+}
+#initiatives .classroom-photo-grid a img {
+  display: block;
+  width: 100%;
+  height: auto !important;
+  max-height: none;
+  object-fit: contain !important;
+  object-position: center;
+  transform: none !important;
+  border-radius: 10px;
+}
+
+/* The architectural treatment remains on the surrounding panels and
+   section separators, never inside the documentary photographs. */
+#initiatives .classroom-gallery-group {
+  padding: clamp(14px, 1.8vw, 22px);
+  background: linear-gradient(135deg, #f8fafb 0%, #eef2f5 100%);
+  border: 1px solid rgba(17,39,61,.10);
+  border-radius: 18px 8px 18px 8px;
+}
+#initiatives .classroom-gallery-group h4 {
+  margin-bottom: 14px;
+}
+#initiatives .initiative-project {
+  padding: clamp(20px, 2.6vw, 32px);
+}
+#initiatives .initiative-project-heading {
+  margin-bottom: 18px;
+}
+
+@media (max-width: 760px) {
+  #initiatives .initiative-image-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  #initiatives .classroom-photo-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  #initiatives .initiative-image-card img,
+  #initiatives .classroom-photo-grid a img {
+    width: 100%;
+    height: auto !important;
+  }
+}
