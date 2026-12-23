@@ -2969,3 +2969,17 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; }
 @media (max-width: 760px) {
   .film-rail { display: none; }
 }
+
+
+/* V28 — prevent the active chapter tooltip from covering project text */
+.film-rail a.active span {
+  opacity: 0;
+  visibility: hidden;
+}
+.film-rail a.active:hover span,
+.film-rail a.active:focus-visible span,
+.film-rail a:hover span,
+.film-rail a:focus-visible span {
+  opacity: 1;
+  visibility: visible;
+}
