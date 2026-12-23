@@ -2909,3 +2909,63 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; }
   .film-scene::after { display: none; }
   .reveal-on-scroll { transform: none; }
 }
+
+
+/* V27 — keep the chapter rail clear of page content */
+.film-rail {
+  left: 18px;
+  width: 52px;
+  box-sizing: border-box;
+  align-items: center;
+  padding: 14px 7px;
+  gap: 12px;
+  border-radius: 28px;
+}
+.film-rail-label {
+  height: 50px;
+  margin-bottom: 1px;
+}
+.film-rail a {
+  width: 100%;
+  justify-content: center;
+  gap: 0;
+  position: relative;
+}
+.film-rail a i {
+  flex: 0 0 23px;
+}
+.film-rail a span {
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%);
+  max-width: none;
+  width: max-content;
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: rgba(7,21,34,.94);
+  border: 1px solid rgba(231,208,161,.22);
+  color: #f3e7ce;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  box-shadow: 0 8px 24px rgba(0,0,0,.18);
+  transition: opacity .22s ease, visibility .22s ease;
+}
+.film-rail a:hover span,
+.film-rail a:focus-visible span,
+.film-rail a.active span {
+  opacity: 1;
+  visibility: visible;
+}
+@media (max-width: 1100px) and (min-width: 761px) {
+  .film-rail {
+    left: 12px;
+    width: 48px;
+    padding: 12px 6px;
+    transform: translateY(-50%);
+  }
+}
+@media (max-width: 760px) {
+  .film-rail { display: none; }
+}
