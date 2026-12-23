@@ -3248,3 +3248,27 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; }
     height: 200px;
   }
 }
+
+/* V35 — supporting initiative: compact custom fabrication case study */
+.compact-initiative {
+  max-width: 760px;
+  margin-top: 28px;
+}
+.compact-initiative .initiative-image-grid {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 420px;
+}
+.compact-initiative .initiative-image-card img {
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  object-fit: contain;
+}
+@media (max-width: 760px) {
+  .compact-initiative {
+    max-width: 100%;
+  }
+  .compact-initiative .initiative-image-grid {
+    max-width: 100%;
+  }
+}
