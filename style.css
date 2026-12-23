@@ -4537,3 +4537,98 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; }
 .staff-association-card .major-event-subtitle {
   color: #667587;
 }
+
+
+/* V53 — Education & Academic Qualifications */
+.education-timeline {
+  position: relative;
+  max-width: 920px;
+  margin: 30px auto 0;
+  padding-left: 25px;
+  border-left: 2px solid rgba(190,151,78,.45);
+}
+.education-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 130px minmax(0,1fr);
+  gap: 22px;
+  padding: 0 0 26px 18px;
+}
+.education-entry::before {
+  content: "";
+  position: absolute;
+  left: -32px;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--accent,#bd984f);
+  box-shadow: 0 0 0 1px var(--accent,#bd984f);
+}
+.education-date {
+  color: #9a7130;
+  font-size: .84rem;
+  font-weight: 800;
+  letter-spacing: .035em;
+}
+.education-copy {
+  padding: 19px 21px;
+  border: 1px solid rgba(17,39,61,.11);
+  border-radius: 13px 4px 13px 4px;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(17,39,61,.045);
+}
+.education-level {
+  color: #9a7130;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.education-copy h3 {
+  margin: 7px 0;
+  color: var(--primary-dark);
+  font-size: 1.08rem;
+}
+.education-copy p {
+  margin: 6px 0 0;
+  color: var(--text-muted,#596575);
+  font-size: .9rem;
+  line-height: 1.55;
+}
+.education-copy .education-institution {
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+.education-current .education-copy {
+  border-left: 3px solid var(--accent,#bd984f);
+  background: linear-gradient(120deg,#fff 0%,#f8f7f2 100%);
+}
+@media (max-width: 760px) {
+  .education-entry {
+    grid-template-columns: 1fr;
+    gap: 7px;
+    padding-left: 14px;
+  }
+}
+
+
+/* V54 — distinguish curriculum-based academic foundations from applied skills */
+.skill-academic {
+  background: linear-gradient(145deg,#fff 0%,#fbfaf6 100%);
+  border-top: 2px solid rgba(190,151,78,.65);
+}
+.skill-origin {
+  display: block;
+  margin: -4px 0 10px;
+  color: #96713a;
+  font-size: .62rem;
+  font-weight: 800;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.skill-academic .skill-tags span {
+  background: #f7f5ef;
+  border-color: rgba(160,130,75,.16);
+}
