@@ -3272,3 +3272,61 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; }
     max-width: 100%;
   }
 }
+
+
+/* V36 — recruiter-first information architecture and visual grids */
+.responsibility-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 14px;
+}
+.responsibility {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid rgba(16,43,67,.10);
+  border-radius: 14px;
+  background: linear-gradient(145deg,#fff,#f5f8fa);
+  box-shadow: 0 8px 24px rgba(16,43,67,.045);
+}
+.responsibility-number {
+  display: inline-flex;
+  margin-bottom: 10px;
+  color: #b58a45;
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+.teaching-labs-grid, .lab-course-grid, .expertise-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 14px;
+}
+.teaching-lab-card, .lab-course-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid rgba(16,43,67,.1);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(16,43,67,.045);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.teaching-lab-card:hover, .lab-course-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 32px rgba(16,43,67,.1);
+}
+.conference-grid, .academic-gallery {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 18px;
+}
+@media(max-width:850px) {
+  .responsibility-list, .teaching-labs-grid, .lab-course-grid, .expertise-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+@media(max-width:600px) {
+  .responsibility-list, .teaching-labs-grid, .lab-course-grid, .expertise-grid,
+  .conference-grid, .academic-gallery {
+    grid-template-columns: 1fr;
+  }
+}
