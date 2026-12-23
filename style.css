@@ -4469,3 +4469,71 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; }
 @media (prefers-reduced-motion: reduce) {
   .typing-cursor { animation: none; }
 }
+
+
+/* V50 — rich terminal skill explorer and project evidence links */
+.terminal-result-card {
+  margin: 12px 0 16px;
+  padding: 13px 14px;
+  border: 1px solid rgba(213,179,108,.28);
+  border-left: 3px solid #d5b36c;
+  border-radius: 7px;
+  background: rgba(255,255,255,.035);
+}
+.terminal-result-card h3 {
+  margin: 0 0 11px;
+  color: #f0d59a;
+  font-size: .92rem;
+  line-height: 1.4;
+}
+.terminal-skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+.terminal-skill-list span {
+  display: inline-block;
+  padding: 5px 8px;
+  border: 1px solid rgba(205,220,230,.18);
+  border-radius: 4px;
+  color: #d9e5ec;
+  background: rgba(255,255,255,.055);
+  font: .72rem/1.35 ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+.terminal-result-card .terminal-response {
+  margin: 8px 0;
+  padding: 0;
+  border: 0;
+  color: #b9cad5;
+}
+.terminal-project-link {
+  display: inline-block;
+  margin-top: 6px;
+  color: #f0d59a;
+  font-size: .78rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-decoration-color: rgba(213,179,108,.7);
+  text-underline-offset: 3px;
+}
+.terminal-project-link:hover { color: #fff; }
+@media (max-width: 760px) {
+  .terminal-result-card { padding: 11px; }
+  .terminal-skill-list span { font-size: .68rem; }
+}
+
+
+/* V51 — interim Staff Welfare Association leadership entry */
+.staff-association-card {
+  margin-top: 22px;
+  border-top: 3px solid var(--accent,#bd984f);
+  background: linear-gradient(135deg,#fff 0%,#f8fafb 100%);
+}
+.staff-association-card .major-event-label {
+  color: #9a7130;
+}
+.staff-association-card .major-event-subtitle {
+  color: #667587;
+}

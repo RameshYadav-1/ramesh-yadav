@@ -30,7 +30,6 @@
     <a href="#major-events" data-chapter="major-events" aria-label="Leadership"><i>04</i><span>Leadership</span></a>
     <a href="#conferences" data-chapter="conferences" aria-label="Engagement"><i>05</i><span>Engagement</span></a>
     <a href="#research" data-chapter="research" aria-label="Research"><i>06</i><span>Research</span></a>
-            <a href="#research-experience">Fellowships</a>
     <a href="#contact" data-chapter="contact" aria-label="Connect"><i>07</i><span>Connect</span></a>
   </nav>
   <div class="reading-progress" aria-hidden="true"><span></span></div>
@@ -923,7 +922,7 @@
           <span class="heading-line"></span>
         </div>
 
-        <article class="initiative-project">
+        <article class="initiative-project" id="courtyard-project">
           <div class="initiative-project-heading">
             <span class="initiative-category">Landscape & Space Development</span>
             <h3>Courtyard Landscape Transformation</h3>
@@ -946,7 +945,7 @@
           </div>
         </article>
 
-        <article class="initiative-project classroom-project">
+        <article class="initiative-project classroom-project" id="classroom-board-project">
           <div class="initiative-project-heading">
             <span class="initiative-category">Teaching Space Development</span>
             <h3>Classroom Board Upgrade</h3>
@@ -985,7 +984,7 @@
           </div>
         </article>
 
-        <article class="initiative-project">
+        <article class="initiative-project" id="waiting-lounge-project">
           <div class="initiative-project-heading">
             <span class="initiative-category">Interior & Facility Development</span>
             <h3>Waiting Lounge Transformation</h3>
@@ -1035,7 +1034,7 @@
           </div>
         </article>
 
-        <article class="initiative-project classroom-flooring-project">
+        <article class="initiative-project classroom-flooring-project" id="classroom-flooring-project">
           <div class="initiative-project-heading">
             <span class="initiative-category">Classroom Infrastructure & Teaching Space Development</span>
             <h3>Classroom Flooring Improvement</h3>
@@ -1148,7 +1147,7 @@
           </div>
         </article>
 
-        <article class="initiative-project digital-initiative">
+        <article class="initiative-project digital-initiative" id="room-booking-project">
           <div class="initiative-project-heading">
             <span class="initiative-category">Digital Workflow & Automation</span>
             <h3>Department of Physics – Room Booking Portal</h3>
@@ -1276,7 +1275,7 @@
       </div>
     </section>
 
-<section class="section">
+<section class="section" id="website-development">
 
       <div class="container">
 
@@ -1327,6 +1326,28 @@
         </div>
 
       </div>
+
+
+        <article class="major-event-card staff-association-card" id="staff-welfare-leadership">
+          <div class="major-event-header">
+            <div>
+              <span class="major-event-label">IIT Hyderabad · Interim / Ad hoc Leadership</span>
+              <h3>Vice President – Staff Welfare Association</h3>
+              <p class="major-event-subtitle">Initial interim leadership period · Two months · Before the regular election</p>
+            </div>
+          </div>
+          <p class="major-event-summary">
+            Served as Vice President of the IIT Hyderabad Staff Welfare Association
+            during its initial two-month interim / ad hoc period, before the association's
+            regular election. Contributed to the early coordination and establishment
+            of the association's staff-representation and welfare activities.
+          </p>
+          <div class="major-event-responsibilities">
+            <div><h4>Staff Representation</h4><p>Supported a channel for non-teaching staff representation and collective communication.</p></div>
+            <div><h4>Welfare Coordination</h4><p>Contributed to the association's early staff-welfare coordination and organisational activities.</p></div>
+            <div><h4>Interim Leadership</h4><p>Held the Vice President role during the initial two-month ad hoc phase preceding the regular election.</p></div>
+          </div>
+        </article>
 
     </section>
 
@@ -1409,8 +1430,8 @@
 
         <div class="academic-gallery">
           <article class="academic-card">
-            <a href="assets/donna-strickland.jpg" target="_blank" rel="noopener">
-              <img src="assets/donna-strickland.jpg"
+            <a href="assets/academic/donna-strickland.jpg" target="_blank" rel="noopener">
+              <img src="assets/academic/donna-strickland.jpg"
                    alt="Photograph with Prof. Donna Strickland"
                    loading="lazy">
             </a>
@@ -1423,8 +1444,8 @@
           </article>
 
           <article class="academic-card">
-            <a href="assets/ajoy-ghatak.jpg" target="_blank" rel="noopener">
-              <img src="assets/ajoy-ghatak.jpg"
+            <a href="assets/academic/ajoy-ghatak.jpg" target="_blank" rel="noopener">
+              <img src="assets/academic/ajoy-ghatak.jpg"
                    alt="Photograph with Prof. Ajoy Ghatak"
                    loading="lazy">
             </a>
@@ -1582,17 +1603,17 @@
       <div class="container">
         <div class="section-heading">
           <span class="section-kicker">Interactive Portfolio</span>
-          <h2>Explore My Work</h2>
-          <p>Type a command below to explore selected areas of my professional journey.</p>
+          <h2>Skills</h2>
+          <p>Explore my technical capabilities and professional strengths. Type a command below to discover more.</p>
         </div>
         <div class="portfolio-terminal" role="region" aria-label="Interactive portfolio terminal">
           <div class="terminal-topbar"><span class="terminal-lights"><i></i><i></i><i></i></span><span>ramesh@portfolio:~</span><span class="terminal-status">interactive</span></div>
           <div class="terminal-body">
-            <p class="terminal-welcome">Welcome. Type <strong>help</strong> to see available commands.</p>
-            <div class="terminal-output" id="terminal-output" aria-live="polite"><p><span class="terminal-prompt">›</span> <span>Try: skills, projects, research, awards, experience, contact</span></p></div>
+            <p class="terminal-welcome">Welcome. Type <strong>help</strong>, a skill, tool or problem to explore related capabilities and projects.</p>
+            <div class="terminal-output" id="terminal-output" aria-live="polite"><p><span class="terminal-prompt">›</span> <span>Try: laboratory safety, website development, space planning, event management, staff welfare</span></p></div>
             <form class="terminal-form" id="terminal-form" autocomplete="off">
               <label for="terminal-input"><span class="terminal-prompt">ramesh@portfolio:~$</span></label>
-              <input id="terminal-input" name="command" type="text" placeholder="Type a command and press Enter…" spellcheck="false" aria-label="Type a portfolio command">
+              <input id="terminal-input" name="command" type="text" placeholder="Try: laboratory safety, website, room booking…" spellcheck="false" aria-label="Type a portfolio command">
               <button type="submit">Run</button>
             </form>
           </div>
@@ -1949,15 +1970,107 @@
       const terminalInput = document.getElementById('terminal-input');
       const terminalOutput = document.getElementById('terminal-output');
       if (terminalForm && terminalInput && terminalOutput) {
+
+        const explorerData = [
+          {
+            keys: ['laboratory safety','lab safety','electrical safety','ph418','safe lab','laboratory transformation','lab transformation'],
+            title: 'Laboratory safety & transformation',
+            skills: ['Laboratory safety planning','Risk and hazard identification','Electrical connection organisation','Safe equipment layout','Entry and exit marking','Floor safety marking','Space zoning','Workflow and circulation planning','Implementation coordination','Team coordination'],
+            proof: 'PH418 – Laboratory Safety, Space Planning & Transformation',
+            target: 'ph418-project',
+            detail: 'The PH418 project demonstrates how practical safety and operational issues were identified and addressed through planned laboratory reorganisation and implementation.'
+          },
+          {
+            keys: ['website','website development','web development','web design','html','css','javascript','github pages','department website'],
+            title: 'Website development & digital delivery',
+            skills: ['Website structure planning','HTML','CSS','JavaScript','Responsive page design','Content organisation','Faculty and academic content updates','Website maintenance','GitHub Pages deployment','Coordination with student web team'],
+            proof: 'Website Development Lead',
+            target: 'website-development',
+            detail: 'Explore the departmental website development contribution, including design, implementation, content updates and ongoing improvement.'
+          },
+          {
+            keys: ['room booking','booking portal','google apps script','automation','digital workflow','workflow automation','apps script'],
+            title: 'Digital workflow & automation',
+            skills: ['Workflow analysis','Requirements translation','Room availability workflow','Booking process design','Google Apps Script','Institutional email workflow','Web-based process implementation','User-oriented digital solutions'],
+            proof: 'Department of Physics – Room Booking Portal',
+            target: 'room-booking-project',
+            detail: 'The room-booking portal provides a practical digital workflow for checking availability, reserving meeting spaces and managing bookings.'
+          },
+          {
+            keys: ['space planning','infrastructure','facility development','office planning','interior','waiting lounge','office transformation','classroom improvement','classroom flooring'],
+            title: 'Infrastructure & space development',
+            skills: ['Space utilisation review','Functional layout planning','Teaching-space improvement','Furniture and facility coordination','Vendor coordination','Material and finish coordination','Procurement follow-up','Installation coordination','Before-and-after evaluation','Execution follow-through'],
+            proof: 'Waiting Lounge, Classroom and Office Space Transformations',
+            target: 'waiting-lounge-project',
+            detail: 'Explore implemented space-development work, including the waiting lounge and teaching-space improvements. Other related projects are presented in the Initiatives section.'
+          },
+          {
+            keys: ['classroom board','boards','teaching space','teaching lab','teaching laboratory','lab operations','laboratory operations','instrumentation','scientific equipment'],
+            title: 'Teaching laboratories & instrumentation',
+            skills: ['Teaching laboratory operations','Scientific equipment handling','Experimental setup support','Laboratory readiness','Practical class coordination','Equipment troubleshooting','Student-facing technical support','Laboratory maintenance','Seven teaching-lab experience areas'],
+            proof: 'Teaching Laboratory Experience and Classroom Board Upgrade',
+            target: 'teaching-labs',
+            detail: 'The portfolio documents experience across seven teaching laboratories and practical teaching-space improvements.'
+          },
+          {
+            keys: ['event management','half marathon','marathon','sponsorship','logistics','participant coordination','financial tracking','event planning'],
+            title: 'Event leadership & coordination',
+            skills: ['Event planning','Organising-team coordination','Sponsorship outreach','Sponsor coordination','Participant communication','Winner coordination','Event logistics','Website management for event','Financial tracking','Payment coordination','Reconciliation','Post-event engagement','Continuity planning'],
+            proof: 'IIT Hyderabad Half Marathon',
+            target: 'half-marathon-project',
+            detail: 'The Half Marathon case study describes organising-team leadership under the guidance of the Faculty-in-Charge – Sports, including website, finance, sponsorship, participant coordination and logistics.'
+          },
+          {
+            keys: ['landscape','courtyard','gardening','green space','landscaping'],
+            title: 'Landscape & campus-space improvement',
+            skills: ['Existing-condition assessment','Landscape improvement planning','Campus-space enhancement','Implementation coordination','Visual and functional improvement'],
+            proof: 'Courtyard Landscape Transformation',
+            target: 'courtyard-project',
+            detail: 'View the courtyard before-and-after transformation.'
+          },
+          {
+            keys: ['research','molecular dynamics','md simulation','gromacs','namd','vmd','computational physics','scientific computing','linux','ubuntu','protein','cytochrome'],
+            title: 'Research & scientific computing',
+            skills: ['Computational physics','Molecular dynamics simulation','GROMACS','NAMD','VMD','Linux / Ubuntu environment','Protein–nanostructure interaction studies','Simulation visualisation','Research poster preparation','Scientific literature engagement'],
+            proof: 'Research Interests, PhD and Conference Presentations',
+            target: 'research',
+            detail: 'Explore current doctoral research interests and the ICMS research poster presentation.'
+          },
+          {
+            keys: ['procurement','purchasing','vendor','tender','specifications','purchase'],
+            title: 'Procurement & vendor coordination',
+            skills: ['Technical specification preparation','Requirement consolidation','Vendor communication','Quotation and procurement coordination','Delivery follow-up','Installation coordination','Stakeholder communication'],
+            proof: 'Departmental Responsibilities and Infrastructure Projects',
+            target: 'responsibilities',
+            detail: 'Explore departmental responsibilities and implemented infrastructure projects.'
+          },
+          {
+            keys: ['staff welfare','staff association','vice president','staff representation','welfare association','non teaching staff','staff leadership'],
+            title: 'Institutional leadership & staff representation',
+            skills: ['Interim association leadership','Staff representation','Welfare coordination','Institutional communication','Collective issue coordination','Organisational development','Stakeholder engagement','Team collaboration'],
+            proof: 'Vice President – Staff Welfare Association, IIT Hyderabad',
+            target: 'staff-welfare-leadership',
+            detail: 'Served for two months in the initial interim / ad hoc leadership period before the association’s regular election.'
+          },
+          {
+            keys: ['leadership','teamwork','coordination','problem solving','project management','project execution'],
+            title: 'Project execution & collaboration',
+            skills: ['Problem identification','Scope clarification','Solution planning','Stakeholder coordination','Team collaboration','Resource coordination','Execution monitoring','Issue resolution','Outcome-focused follow-through'],
+            proof: 'Initiatives, Projects and Major Events',
+            target: 'initiatives',
+            detail: 'Browse projects and initiatives that demonstrate practical problem-solving and coordinated execution.'
+          }
+        ];
         const commandInfo = {
-          help: 'Available commands: about, skills, projects, research, awards, experience, tools, contact, clear. You can also use the quick-command buttons below.',
+          help: 'Try a skill, tool, responsibility or problem in plain language. Examples: laboratory safety, website development, room booking, space planning, event management, staff welfare, staff representation, GROMACS, procurement, classroom improvement. You can also type "all skills", "projects", "awards", "research" or "contact".',
           about: 'Senior Technical Superintendent in the Department of Physics at IIT Hyderabad. My work spans scientific laboratories, institutional projects, digital solutions, coordination and research.',
-          skills: 'Core areas: laboratory and instrumentation support; infrastructure and project execution; digital and web technologies; scientific computing; leadership and coordination; innovation and problem solving.',
-          projects: 'Explore the Initiatives section for laboratory safety and transformation, teaching-space improvements, office and waiting-lounge transformations, digital workflows and other practical projects.',
+          skills: 'Enter a specific skill or area—such as instrumentation, procurement, HTML, laboratory safety, event logistics or molecular dynamics—to see a detailed skill set and relevant project evidence.',
+          'all skills': 'Explore the full set of capabilities by entering a topic such as laboratory, infrastructure, digital, research, event coordination, procurement or problem solving.',
+          projects: 'Try a challenge or project area such as laboratory safety, classroom improvement, space planning, room booking, website development or event management to jump to the relevant case study.',
           research: 'Research interests include computational physics and molecular-dynamics studies. Research experience includes the 2011 SRFP, a 2013–2014 visit to the Weizmann Institute of Science, and current doctoral research.',
-          awards: 'Five recognitions are featured: IISER Tirupati (2016, 2018) and IIT Hyderabad (2021, 2023, 2025). Open the Awards & Recognition section to view the original certificates and award photograph.',
+          awards: 'Five recognitions are featured: IISER Tirupati (2016, 2018) and IIT Hyderabad (2021, 2023, 2025). Open Awards & Recognition to view the original certificates and award photograph.',
           experience: 'Selected milestones include the 2011 Indian Academy of Sciences SRFP; Weizmann Institute visiting research (2013–2014); institutional recognitions (2016, 2018, 2021, 2023); and the IIT Hyderabad Half Marathon appreciation award (2025).',
-          tools: 'Scientific and technical tools used in research and digital work include GROMACS, NAMD, VMD, Linux/Ubuntu, HTML, CSS, JavaScript and Google Apps Script.',
+          tools: 'Scientific and technical tools include GROMACS, NAMD, VMD, Linux/Ubuntu, HTML, CSS, JavaScript and Google Apps Script. Type a tool name to see related capabilities.',
           contact: 'Use the Contact section at the end of this portfolio to find the available contact details.'
         };
         const destinations = {
@@ -1965,7 +2078,7 @@
           research: 'research', awards: 'awards', experience: 'journey',
           tools: 'skills', contact: 'contact'
         };
-        const addTerminalLine = (command, result) => {
+        const addTerminalLine = command => {
           const line = document.createElement('p');
           const prompt = document.createElement('span');
           prompt.className = 'terminal-prompt';
@@ -1974,11 +2087,35 @@
           typed.textContent = command;
           line.append(prompt, typed);
           terminalOutput.appendChild(line);
-          const response = document.createElement('p');
-          response.className = 'terminal-response';
-          response.textContent = result;
-          terminalOutput.appendChild(response);
-          terminalOutput.scrollTop = terminalOutput.scrollHeight;
+        };
+        const renderExplorerResult = (command, data) => {
+          const result = document.createElement('div');
+          result.className = 'terminal-result-card';
+          const heading = document.createElement('h3');
+          heading.textContent = data.title;
+          result.appendChild(heading);
+          const list = document.createElement('div');
+          list.className = 'terminal-skill-list';
+          data.skills.forEach(skill => {
+            const chip = document.createElement('span');
+            chip.textContent = skill;
+            list.appendChild(chip);
+          });
+          result.appendChild(list);
+          const detail = document.createElement('p');
+          detail.className = 'terminal-response';
+          detail.textContent = data.detail;
+          result.appendChild(detail);
+          const link = document.createElement('a');
+          link.className = 'terminal-project-link';
+          link.href = '#' + data.target;
+          link.textContent = 'View related evidence: ' + data.proof + ' ↗';
+          link.addEventListener('click', () => {
+            const target = document.getElementById(data.target);
+            if (target) target.classList.add('terminal-target-highlight');
+          });
+          result.appendChild(link);
+          terminalOutput.appendChild(result);
         };
         const runPortfolioCommand = raw => {
           const command = raw.trim().toLowerCase().replace(/\s+/g, ' ');
@@ -1987,12 +2124,36 @@
             terminalOutput.replaceChildren();
             return;
           }
-          const result = commandInfo[command] || 'Command not recognised. Type "help" to see the available commands.';
-          addTerminalLine(command, result);
-          if (destinations[command]) {
-            const target = document.getElementById(destinations[command]);
-            if (target) target.classList.add('terminal-target-highlight');
+          addTerminalLine(command);
+          if (command === 'help' || command === 'all skills') {
+            const response = document.createElement('p');
+            response.className = 'terminal-response';
+            response.textContent = commandInfo[command];
+            terminalOutput.appendChild(response);
+            if (command === 'all skills') explorerData.forEach(data => renderExplorerResult(command, data));
+          } else if (commandInfo[command]) {
+            const response = document.createElement('p');
+            response.className = 'terminal-response';
+            response.textContent = commandInfo[command];
+            terminalOutput.appendChild(response);
+            if (destinations[command]) {
+              const target = document.getElementById(destinations[command]);
+              if (target) target.classList.add('terminal-target-highlight');
+            }
+          } else {
+            const matches = explorerData.filter(data =>
+              data.keys.some(key => command.includes(key) || key.includes(command))
+            );
+            if (matches.length) {
+              matches.forEach(data => renderExplorerResult(command, data));
+            } else {
+              const response = document.createElement('p');
+              response.className = 'terminal-response';
+              response.textContent = 'I could not match that phrase to a documented portfolio example yet. Try a related term such as laboratory safety, website, room booking, space planning, event management, procurement, GROMACS or research.';
+              terminalOutput.appendChild(response);
+            }
           }
+          terminalOutput.scrollTop = terminalOutput.scrollHeight;
         };
         terminalForm.addEventListener('submit', event => {
           event.preventDefault();
