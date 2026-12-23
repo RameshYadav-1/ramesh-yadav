@@ -1252,8 +1252,8 @@
 
         <div class="academic-gallery">
           <article class="academic-card">
-            <a href="assets/donna-strickland.jpg" target="_blank" rel="noopener">
-              <img src="assets/donna-strickland.jpg"
+            <a href="assets/academic/donna-strickland.jpg" target="_blank" rel="noopener">
+              <img src="assets/academic/donna-strickland.jpg"
                    alt="Photograph with Prof. Donna Strickland"
                    loading="lazy">
             </a>
@@ -1266,8 +1266,8 @@
           </article>
 
           <article class="academic-card">
-            <a href="assets/ajoy-ghatak.jpg" target="_blank" rel="noopener">
-              <img src="assets/ajoy-ghatak.jpg"
+            <a href="assets/academic/ajoy-ghatak.jpg" target="_blank" rel="noopener">
+              <img src="assets/academic/ajoy-ghatak.jpg"
                    alt="Photograph with Prof. Ajoy Ghatak"
                    loading="lazy">
             </a>
@@ -1691,17 +1691,51 @@
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const rail = document.querySelector('.film-rail');
       const links = rail ? [...rail.querySelectorAll('a[data-chapter]')] : [];
-      const scenes = [...document.querySelectorAll('.film-scene[id]')];
+      const chapterTargets = links
+        .map(link => document.getElementById(link.dataset.chapter))
+        .filter(Boolean);
+
+      // Track every chapter linked from the story rail (including sections
+      // that are not marked .film-scene). Select the chapter nearest the
+      // reading line, rather than toggling several intersecting entries.
       if (rail && !reduce) {
-        const io = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              links.forEach(a => a.classList.toggle('active', a.dataset.chapter === entry.target.id));
-              entry.target.classList.add('scene-in');
+        let chapterTicking = false;
+        const updateChapter = () => {
+          const readingLine = Math.min(window.innerHeight * 0.38, 300);
+          let current = chapterTargets[0];
+          let bestDistance = Infinity;
+
+          chapterTargets.forEach(target => {
+            const rect = target.getBoundingClientRect();
+            const distance = rect.top <= readingLine && rect.bottom >= readingLine
+              ? 0
+              : Math.min(Math.abs(rect.top - readingLine), Math.abs(rect.bottom - readingLine));
+            if (distance < bestDistance) {
+              bestDistance = distance;
+              current = target;
+            }
+            if (rect.top < window.innerHeight && rect.bottom > 0 && target.classList.contains('film-scene')) {
+              target.classList.add('scene-in');
             }
           });
-        }, { rootMargin: '-35% 0px -45% 0px', threshold: 0 });
-        scenes.forEach(scene => io.observe(scene));
+
+          if (current) {
+            links.forEach(link => link.classList.toggle('active', link.dataset.chapter === current.id));
+          }
+          chapterTicking = false;
+        };
+        const requestChapterUpdate = () => {
+          if (!chapterTicking) {
+            window.requestAnimationFrame(updateChapter);
+            chapterTicking = true;
+          }
+        };
+        window.addEventListener('scroll', requestChapterUpdate, { passive: true });
+        window.addEventListener('resize', requestChapterUpdate);
+        links.forEach(link => link.addEventListener('click', () => {
+          links.forEach(item => item.classList.toggle('active', item === link));
+        }));
+        updateChapter();
       } else if (rail) { rail.hidden = true; }
       if (!reduce) {
         let ticking = false;
