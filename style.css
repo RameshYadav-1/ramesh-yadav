@@ -3501,3 +3501,56 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; }
 @media (prefers-reduced-motion: reduce) {
   #responsibilities > .container > .responsibility-list > .responsibility { transition: none; }
 }
+
+
+/* ============================================================
+   V39 — spacing and clipping correction for project panels
+   Keeps headings and gallery content comfortably inside cards.
+   ============================================================ */
+#initiatives .initiative-project {
+  box-sizing: border-box;
+  padding: clamp(22px, 3vw, 34px);
+}
+#initiatives .initiative-project-heading {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0 0 24px;
+  padding-top: 2px;
+}
+#initiatives .initiative-project-heading .initiative-category {
+  display: block;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+#initiatives .initiative-project-heading h3 {
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+#initiatives .classroom-gallery,
+#initiatives .classroom-gallery-group,
+#initiatives .classroom-photo-grid {
+  min-width: 0;
+}
+#initiatives .classroom-gallery-group h4 {
+  margin-top: 0;
+  padding-top: 2px;
+}
+@media (max-width: 760px) {
+  #initiatives .initiative-project {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    padding: 19px 16px 22px;
+  }
+  #initiatives .initiative-project-heading {
+    padding-left: 12px;
+    padding-right: 0;
+    margin-bottom: 19px;
+  }
+  #initiatives .initiative-project:nth-of-type(even) .initiative-project-heading {
+    padding-left: 12px;
+    padding-right: 0;
+    border-left: 3px solid var(--accent);
+    border-right: 0;
+  }
+}
