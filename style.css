@@ -4177,3 +4177,20 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; }
     gap: 14px;
   }
 }
+
+
+/* V46 — five-recognition awards timeline */
+.awards-timeline {
+  grid-template-columns: repeat(5,minmax(0,1fr));
+}
+@media (max-width: 900px) {
+  .awards-timeline {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    row-gap: 18px;
+  }
+}
+@media (max-width: 760px) {
+  .awards-timeline {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
