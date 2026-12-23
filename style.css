@@ -4632,3 +4632,94 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; }
   background: #f7f5ef;
   border-color: rgba(160,130,75,.16);
 }
+
+
+/* V55 — Room Booking Portal: compact visual with functional explanation */
+.room-booking-feature {
+  padding: clamp(18px,2.6vw,30px);
+  border: 1px solid rgba(25,48,68,.12);
+  border-radius: 18px 5px 18px 5px;
+  background: linear-gradient(135deg,#fff 0%,#f8fafb 100%);
+}
+.room-booking-feature .initiative-project-heading {
+  margin-bottom: 20px;
+}
+.room-booking-layout {
+  display: grid;
+  grid-template-columns: minmax(0,1.2fr) minmax(250px,.8fr);
+  align-items: start;
+  gap: clamp(20px,3vw,38px);
+}
+.room-booking-explainer h4 {
+  margin: 0 0 13px;
+  color: var(--primary-dark);
+  font-size: 1rem;
+}
+.room-booking-features {
+  display: grid;
+  gap: 11px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.room-booking-features li {
+  position: relative;
+  padding: 0 0 0 19px;
+  color: var(--text-light);
+  font-size: .88rem;
+  line-height: 1.62;
+}
+.room-booking-features li::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: .62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent,#bd984f);
+}
+.room-booking-features strong {
+  color: var(--primary-dark);
+}
+.room-booking-outcome {
+  margin: 17px 0 0;
+  padding: 12px 14px;
+  border-left: 3px solid var(--accent,#bd984f);
+  color: var(--primary-dark);
+  background: #f5f3ed;
+  font-size: .84rem;
+  line-height: 1.6;
+}
+.room-booking-visual {
+  width: 100%;
+  max-width: 390px;
+  justify-self: end;
+}
+.room-booking-visual .portal-preview {
+  width: 100%;
+  border-radius: 12px 4px 12px 4px;
+}
+.room-booking-visual .portal-preview img {
+  width: 100%;
+  max-height: 440px;
+  object-fit: contain;
+  background: #f1f4f6;
+}
+.room-booking-caption {
+  display: block;
+  margin-top: 8px;
+  color: var(--text-light);
+  font-size: .7rem;
+  line-height: 1.45;
+  text-align: center;
+}
+@media (max-width: 760px) {
+  .room-booking-layout {
+    grid-template-columns: 1fr;
+  }
+  .room-booking-visual {
+    max-width: 460px;
+    justify-self: center;
+  }
+}
