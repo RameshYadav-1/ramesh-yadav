@@ -137,7 +137,9 @@
             useful digital solutions and well-executed institutional initiatives —
             combining technical expertise with design, coordination and research.
           </p>
-          <p class="hero-positioning">From technical expertise to practical innovation.</p>
+          <p class="hero-positioning" aria-label="From technical expertise to practical innovation.">
+            From technical expertise to <span class="hero-typing" id="hero-typing" aria-hidden="true">practical innovation</span><span class="typing-cursor" aria-hidden="true">|</span>
+          </p>
 
           <div class="hero-proof-points" aria-label="Selected experience highlights">
             <div><strong data-count="7">7</strong><span>Teaching laboratories</span></div>
@@ -1407,8 +1409,8 @@
 
         <div class="academic-gallery">
           <article class="academic-card">
-            <a href="assets/donna-strickland.jpg" target="_blank" rel="noopener">
-              <img src="assets/donna-strickland.jpg"
+            <a href="assets/academic/donna-strickland.jpg" target="_blank" rel="noopener">
+              <img src="assets/academic/donna-strickland.jpg"
                    alt="Photograph with Prof. Donna Strickland"
                    loading="lazy">
             </a>
@@ -1421,8 +1423,8 @@
           </article>
 
           <article class="academic-card">
-            <a href="assets/ajoy-ghatak.jpg" target="_blank" rel="noopener">
-              <img src="assets/ajoy-ghatak.jpg"
+            <a href="assets/academic/ajoy-ghatak.jpg" target="_blank" rel="noopener">
+              <img src="assets/academic/ajoy-ghatak.jpg"
                    alt="Photograph with Prof. Ajoy Ghatak"
                    loading="lazy">
             </a>
@@ -2003,6 +2005,52 @@
             terminalInput.focus();
           });
         });
+      }
+
+      // Hero typewriter: cycle through concise, evidence-based areas of work.
+      const typingTarget = document.getElementById('hero-typing');
+      if (typingTarget) {
+        const phrases = [
+          'practical innovation',
+          'safer laboratories',
+          'useful digital solutions',
+          'research and scientific computing',
+          'institutional initiatives'
+        ];
+        const reduceTypingMotion = window.matchMedia &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduceTypingMotion) {
+          typingTarget.textContent = 'practical innovation';
+        } else {
+          let phraseIndex = 0;
+          let characterIndex = phrases[0].length;
+          let deleting = true;
+          const typeNext = () => {
+            const phrase = phrases[phraseIndex];
+            if (deleting) {
+              characterIndex = Math.max(0, characterIndex - 1);
+              typingTarget.textContent = phrase.slice(0, characterIndex);
+              if (characterIndex === 0) {
+                deleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                window.setTimeout(typeNext, 380);
+                return;
+              }
+              window.setTimeout(typeNext, 42);
+            } else {
+              const nextPhrase = phrases[phraseIndex];
+              characterIndex = Math.min(nextPhrase.length, characterIndex + 1);
+              typingTarget.textContent = nextPhrase.slice(0, characterIndex);
+              if (characterIndex === nextPhrase.length) {
+                deleting = true;
+                window.setTimeout(typeNext, 1900);
+                return;
+              }
+              window.setTimeout(typeNext, 78);
+            }
+          };
+          window.setTimeout(typeNext, 2100);
+        }
       }
 </script>
 

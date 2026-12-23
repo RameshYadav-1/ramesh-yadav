@@ -4446,3 +4446,26 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; }
 @media (prefers-reduced-motion: reduce) {
   .terminal-target-highlight { animation: none; }
 }
+
+
+/* V48 — restrained hero typewriter effect */
+.hero-positioning {
+  min-height: 1.55em;
+}
+.hero-typing {
+  color: var(--accent, #c6a15a);
+  font-weight: 750;
+}
+.typing-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  color: var(--accent, #c6a15a);
+  font-weight: 500;
+  animation: hero-cursor-blink .85s steps(2,start) infinite;
+}
+@keyframes hero-cursor-blink {
+  to { visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .typing-cursor { animation: none; }
+}
