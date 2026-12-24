@@ -34,6 +34,11 @@
 
 <body>
   <nav class="film-rail" aria-label="Portfolio section index">
+    <button class="rail-toggle" type="button" aria-expanded="false" aria-controls="portfolio-rail-links" aria-label="Open section navigation">
+      <span class="rail-toggle-icon" aria-hidden="true">☰</span>
+      <span class="rail-toggle-current" aria-hidden="true">01</span>
+    </button>
+    <div class="rail-links" id="portfolio-rail-links">
     <span class="film-rail-label">EXPLORE</span>
     <a href="#home" data-chapter="home" aria-label="Opening"><i>01</i><span>Opening</span></a>
     <a href="#about" data-chapter="about" aria-label="About me"><i>02</i><span>About me</span></a>
@@ -55,7 +60,7 @@
     <a href="#philosophy" data-chapter="philosophy" aria-label="Professional philosophy"><i>18</i><span>Working philosophy</span></a>
     <a href="#explore-terminal" data-chapter="explore-terminal" aria-label="Interactive skills terminal"><i>19</i><span>Interactive terminal</span></a>
     <a href="#contact" data-chapter="contact" aria-label="Contact"><i>20</i><span>Contact</span></a>
-  </nav>
+    </div>\n  </nav>
   <div class="reading-progress" aria-hidden="true"><span></span></div>
 
   <!-- =========================================================
@@ -1565,8 +1570,8 @@
 
         <div class="academic-gallery">
           <article class="academic-card">
-            <a href="assets/donna-strickland.jpg" target="_blank" rel="noopener">
-              <img src="assets/donna-strickland.jpg"
+            <a href="assets/academic/donna-strickland.jpg" target="_blank" rel="noopener">
+              <img src="assets/academic/donna-strickland.jpg"
                    alt="Photograph with Prof. Donna Strickland"
                    loading="lazy">
             </a>
@@ -1579,8 +1584,8 @@
           </article>
 
           <article class="academic-card">
-            <a href="assets/ajoy-ghatak.jpg" target="_blank" rel="noopener">
-              <img src="assets/ajoy-ghatak.jpg"
+            <a href="assets/academic/ajoy-ghatak.jpg" target="_blank" rel="noopener">
+              <img src="assets/academic/ajoy-ghatak.jpg"
                    alt="Photograph with Prof. Ajoy Ghatak"
                    loading="lazy">
             </a>
@@ -2396,5 +2401,49 @@
       }
 </script>
 
-</body>
+
+  <script>
+    // Compact, expandable portfolio section navigator.
+    (function () {
+      const rail = document.querySelector('.film-rail');
+      if (!rail) return;
+      const toggle = rail.querySelector('.rail-toggle');
+      const links = [...rail.querySelectorAll('a[data-chapter]')];
+      const current = rail.querySelector('.rail-toggle-current');
+      const close = () => {
+        rail.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open section navigation');
+        toggle.querySelector('.rail-toggle-icon').textContent = '☰';
+      };
+      const open = () => {
+        rail.classList.add('is-open');
+        toggle.setAttribute('aria-expanded', 'true');
+        toggle.setAttribute('aria-label', 'Close section navigation');
+        toggle.querySelector('.rail-toggle-icon').textContent = '×';
+      };
+      toggle.addEventListener('click', () => rail.classList.contains('is-open') ? close() : open());
+      links.forEach(link => link.addEventListener('click', () => {
+        current.textContent = link.querySelector('i')?.textContent || '01';
+        close();
+      }));
+      document.addEventListener('click', event => {
+        if (!rail.contains(event.target)) close();
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          close();
+          toggle.focus();
+        }
+      });
+      const updateCurrent = () => {
+        const active = rail.querySelector('a.active');
+        if (active) current.textContent = active.querySelector('i')?.textContent || '01';
+      };
+      const observer = new MutationObserver(updateCurrent);
+      links.forEach(link => observer.observe(link, {attributes:true, attributeFilter:['class']}));
+      updateCurrent();
+    })();
+  </script>
+\n</body>
 </html>

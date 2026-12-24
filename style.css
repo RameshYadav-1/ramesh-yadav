@@ -5365,3 +5365,188 @@ html {
     grid-template-columns: 1fr !important;
   }
 }
+
+
+/* V61 — display the source photographs at their natural landscape ratio.
+   The previous fixed-height frames created large empty bands around the images. */
+.flagship-visual-panel {
+  padding: clamp(22px,3vw,38px) !important;
+}
+.flagship-before-after {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) !important;
+  width: 100% !important;
+  max-width: 1180px !important;
+  gap: clamp(22px,3vw,34px) !important;
+  margin: 0 auto !important;
+}
+.flagship-photo {
+  width: 100% !important;
+  padding: 10px !important;
+  background: #fff !important;
+  border-radius: 10px 3px 10px 3px !important;
+}
+.flagship-photo.flagship-before,
+.flagship-photo.flagship-after {
+  transform: none !important;
+}
+.flagship-photo a {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  background: transparent !important;
+}
+.flagship-photo img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  aspect-ratio: auto !important;
+}
+.flagship-photo figcaption {
+  padding: 12px 6px 5px !important;
+  font-size: .82rem !important;
+}
+.flagship-visual-caption {
+  max-width: 1180px;
+  margin: 20px auto 0 !important;
+}
+@media (max-width: 760px) {
+  .flagship-before-after {
+    grid-template-columns: minmax(0,1fr) !important;
+  }
+  .flagship-photo {
+    padding: 7px !important;
+  }
+}
+
+
+/* V62 — compact floating navigation with click-to-expand section list */
+.film-rail {
+  position: fixed !important;
+  z-index: 1200 !important;
+  left: 14px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: 58px !important;
+  max-height: min(82vh,760px) !important;
+  overflow: hidden !important;
+  padding: 8px !important;
+  gap: 5px !important;
+  border-radius: 28px !important;
+  transition: width .25s ease, box-shadow .25s ease, background .25s ease !important;
+}
+.film-rail .rail-toggle {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 9px !important;
+  width: 100% !important;
+  min-height: 39px !important;
+  border: 0 !important;
+  border-radius: 20px !important;
+  color: #f4d58c !important;
+  background: rgba(255,255,255,.09) !important;
+  cursor: pointer !important;
+  font: inherit !important;
+}
+.film-rail .rail-toggle-icon {
+  font-size: 17px;
+  line-height: 1;
+}
+.film-rail .rail-toggle-current {
+  display: none;
+  font-size: 10px;
+  font-weight: 700;
+}
+.film-rail .rail-links {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(198,160,88,.5) transparent;
+}
+.film-rail .rail-links a {
+  display: none !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  min-height: 27px !important;
+  width: 100% !important;
+  padding: 2px 3px !important;
+  border-radius: 15px !important;
+}
+.film-rail .rail-links a.active {
+  display: flex !important;
+  justify-content: center !important;
+}
+.film-rail .rail-links a span,
+.film-rail .film-rail-label {
+  display: none !important;
+}
+.film-rail .rail-links a i {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 25px !important;
+  width: 25px !important;
+  height: 25px !important;
+  font-style: normal !important;
+}
+.film-rail.is-open {
+  width: 235px !important;
+  max-height: min(84vh,820px) !important;
+  box-shadow: 0 18px 55px rgba(0,0,0,.28) !important;
+}
+.film-rail.is-open .rail-toggle {
+  justify-content: space-between !important;
+  padding: 0 12px !important;
+}
+.film-rail.is-open .rail-toggle-current {
+  display: inline !important;
+  margin-left: auto;
+}
+.film-rail.is-open .rail-links a {
+  display: flex !important;
+}
+.film-rail.is-open .rail-links a.active {
+  justify-content: flex-start !important;
+  background: rgba(201,163,91,.2) !important;
+}
+.film-rail.is-open .rail-links a span {
+  display: inline !important;
+  max-width: none !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+  font-size: 11px !important;
+  white-space: nowrap;
+}
+.film-rail .rail-toggle:focus-visible,
+.film-rail .rail-links a:focus-visible {
+  outline: 2px solid #d4b36f !important;
+  outline-offset: 2px !important;
+}
+@media (max-width: 760px) {
+  .film-rail {
+    left: 8px !important;
+    width: 50px !important;
+    max-height: 78vh !important;
+  }
+  .film-rail.is-open {
+    width: min(225px, calc(100vw - 24px)) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .film-rail { transition: none !important; }
+}
