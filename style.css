@@ -800,6 +800,8 @@ button {
 }
 
 .about-text p {
+  text-align: justify;
+  text-justify: inter-word;
   margin:
     0 0 18px;
 
@@ -2027,6 +2029,8 @@ button {
   }
 
   .about-text p {
+    text-align: left;
+    text-justify: auto;
     font-size: 0.9rem;
 
     line-height: 1.72;
