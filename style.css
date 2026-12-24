@@ -5550,3 +5550,43 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .film-rail { transition: none !important; }
 }
+
+
+/* V63 — ensure expanded navigation labels are visibly rendered */
+.film-rail.is-open .rail-links a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  min-height: 31px !important;
+  padding: 4px 8px !important;
+  color: #edf3f6 !important;
+  text-decoration: none !important;
+}
+.film-rail.is-open .rail-links a span {
+  display: block !important;
+  flex: 1 1 auto !important;
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  height: auto !important;
+  margin-left: 3px !important;
+  overflow: visible !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  color: #edf3f6 !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  white-space: normal !important;
+  text-indent: 0 !important;
+  clip: auto !important;
+  clip-path: none !important;
+}
+.film-rail.is-open .rail-links a.active span {
+  color: #f4d58c !important;
+}
+.film-rail.is-open .rail-links a:hover span,
+.film-rail.is-open .rail-links a:focus-visible span {
+  color: #f4d58c !important;
+}
