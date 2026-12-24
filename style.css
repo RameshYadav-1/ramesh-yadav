@@ -5644,3 +5644,40 @@ html {
 .film-rail.is-open .rail-links a span {
   display: none !important;
 }
+
+
+/* V66 — career progression and early experimental-development evidence */
+.journey-technical-milestone > div {
+  min-width: 0;
+}
+.journey-evidence {
+  width: min(100%, 560px);
+  margin: 16px 0 4px;
+  padding: 9px;
+  border: 1px solid rgba(23,48,67,.14);
+  border-radius: 12px 3px 12px 3px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(16,38,56,.09);
+}
+.journey-evidence a {
+  display: block;
+  background: #eef2f4;
+}
+.journey-evidence img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: contain;
+}
+.journey-evidence figcaption {
+  padding: 9px 4px 2px;
+  color: #8d6d36;
+  font-size: .7rem;
+  font-weight: 750;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+@media (max-width: 600px) {
+  .journey-evidence { width: 100%; }
+}
