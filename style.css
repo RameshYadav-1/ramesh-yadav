@@ -5590,3 +5590,57 @@ html {
 .film-rail.is-open .rail-links a:focus-visible span {
   color: #f4d58c !important;
 }
+
+
+/* V64 — render section names from aria-label text, bypassing inherited span hiding */
+.film-rail.is-open .rail-links a {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  min-height: 34px !important;
+  padding: 4px 9px !important;
+  overflow: visible !important;
+}
+.film-rail.is-open .rail-links a::after {
+  content: attr(aria-label) !important;
+  display: block !important;
+  position: static !important;
+  flex: 1 1 auto !important;
+  width: auto !important;
+  max-width: none !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  clip: auto !important;
+  clip-path: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #edf3f6 !important;
+  font-size: 11px !important;
+  font-family: inherit !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  letter-spacing: .01em !important;
+  text-align: left !important;
+  white-space: normal !important;
+  pointer-events: none !important;
+}
+.film-rail.is-open .rail-links a.active::after {
+  color: #f4d58c !important;
+}
+.film-rail.is-open .rail-links a i {
+  position: relative !important;
+  z-index: 1 !important;
+  flex: 0 0 25px !important;
+}
+.film-rail.is-open .rail-links a span {
+  display: none !important;
+}
