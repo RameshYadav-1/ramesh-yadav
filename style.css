@@ -5734,3 +5734,75 @@ html {
 }
 .initiative-context-note { max-width: 820px; margin: 0.8rem 0 2rem; }
 .project-acknowledgement { margin-top: 0.65rem; font-style: italic; }
+
+
+/* ============================================================
+   MOBILE FLOATING NAVIGATION FIX — appended 25 Dec 2026
+   Fixes low-contrast/blank-looking expanded section menu.
+   ============================================================ */
+.film-rail {
+  background: #14283c !important;
+  border: 1px solid rgba(231, 208, 161, .24) !important;
+  color: #edf3f6 !important;
+  box-shadow: 0 12px 38px rgba(10, 25, 40, .28) !important;
+}
+.film-rail .rail-toggle {
+  color: #f4d58c !important;
+  background: rgba(255, 255, 255, .09) !important;
+}
+.film-rail .rail-links {
+  background: transparent !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.film-rail.is-open {
+  background: #14283c !important;
+  border-color: rgba(231, 208, 161, .32) !important;
+  width: min(250px, calc(100vw - 24px)) !important;
+  max-height: 78vh !important;
+  max-height: 78dvh !important;
+  overflow: hidden !important;
+}
+.film-rail.is-open .rail-links {
+  max-height: calc(78vh - 58px) !important;
+  max-height: calc(78dvh - 58px) !important;
+  overflow-y: auto !important;
+  padding: 3px 2px 5px !important;
+}
+.film-rail.is-open .rail-links a {
+  color: #edf3f6 !important;
+  background: transparent !important;
+  border-radius: 8px !important;
+}
+.film-rail.is-open .rail-links a::after {
+  color: #edf3f6 !important;
+}
+.film-rail.is-open .rail-links a.active {
+  background: rgba(201, 163, 91, .19) !important;
+}
+.film-rail.is-open .rail-links a.active::after {
+  color: #f4d58c !important;
+}
+.film-rail.is-open .rail-links a i {
+  color: #f4d58c !important;
+  border-color: rgba(231, 208, 161, .35) !important;
+}
+.film-rail .rail-toggle:focus-visible,
+.film-rail .rail-links a:focus-visible {
+  outline: 2px solid #f4d58c !important;
+  outline-offset: 2px !important;
+}
+@media (max-width: 760px) {
+  .film-rail {
+    left: 8px !important;
+    width: 50px !important;
+    max-height: 78vh !important;
+    max-height: 78dvh !important;
+  }
+  .film-rail.is-open {
+    left: 8px !important;
+    width: min(250px, calc(100vw - 24px)) !important;
+    max-height: 78vh !important;
+    max-height: 78dvh !important;
+  }
+}
